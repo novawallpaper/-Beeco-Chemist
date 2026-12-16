@@ -39,6 +39,141 @@ h1,h2,h3,.section-title,.hero h1,.page-hero h1,.content-copy h2,.detail-info h1,
 .searchbox input,.field input,.field textarea,.field select,.shop-toolbar select{font-size:14px!important}
 .art-stamp,.art-note{font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important;letter-spacing:normal!important;font-style:normal!important}
 @media(max-width:640px){.hero h1,.page-hero h1{font-size:28px!important}.section-title,.content-copy h2{font-size:22px!important}}
+
+/* Minimal, restrained redesign */
+:root{--forest:#171717;--forest2:#333;--sage:#777;--mint:#f4f4f4;--cream:#fff;--paper:#fff;--ink:#171717;--muted:#777;--line:#e8e8e8;--gold:#777;--serif:Arial,Helvetica,sans-serif;--sans:Arial,Helvetica,sans-serif;--head:Arial,Helvetica,sans-serif;--shadow:none}
+*{box-shadow:none!important}
+body{background:#fff!important;color:#171717!important;font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important}
+.topline{display:none!important}
+.wrap{width:min(1120px,92%)}
+.header{position:relative;background:#fff!important;backdrop-filter:none;border-bottom:1px solid #e8e8e8}
+.header-main{height:70px}
+.brand{gap:10px}
+.brandmark{width:34px;height:34px;border:1px solid #171717;border-radius:0;color:#171717;font:600 18px Arial}
+.brandname{font:700 15px Arial!important;letter-spacing:0!important;color:#171717}
+.brandsub{font:11px Arial!important;letter-spacing:0!important;color:#777}
+.searchbox{border:1px solid #e5e5e5;background:#fff;height:38px;border-radius:2px}
+.searchbox span{display:none}
+.searchbox input{font-size:13px!important}
+.head-actions{gap:18px}
+.iconlink{font-size:13px!important;color:#222}
+.iconlink i{display:none}
+.cartcount{background:#171717;border-radius:0}
+.navrow{height:42px;border-top:0;gap:30px}
+.navrow a{font:13px Arial!important;letter-spacing:0!important;text-transform:none!important;color:#333}
+.navrow a:hover,.navrow a.active{color:#000;text-decoration:underline;text-underline-offset:5px}
+.menu-btn{font-size:0}
+.menu-btn:after{content:"MENU";font:12px Arial;letter-spacing:0}
+.mobile-nav{background:#fff}
+.hero{background:#fff}
+.hero-grid{min-height:430px;grid-template-columns:1fr 1fr;gap:55px;padding:45px 0}
+.eyebrow{font:12px Arial!important;letter-spacing:0!important;text-transform:none!important;color:#666}
+.eyebrow:before{display:none}
+.hero h1,.page-hero h1{font:600 38px/1.2 Arial!important;letter-spacing:-1px!important;color:#171717!important;margin:16px 0!important}
+.hero h1 em,.page-hero h1 em{font-style:normal;color:#777}
+.hero-copy>p,.page-hero p{font:14px/1.7 Arial!important;color:#666!important;max-width:440px}
+.actions{gap:14px;margin-top:24px}
+.btn{border:1px solid #171717!important;background:#171717!important;color:#fff!important;border-radius:2px;padding:12px 18px;font:13px Arial!important;letter-spacing:0!important;text-transform:none!important}
+.btn:hover{background:#333!important;transform:none}
+.btn.light,.btn.outline{background:#fff!important;color:#171717!important;border-color:#ccc!important}
+.textlink{font:13px Arial!important;color:#222;border:0;text-decoration:underline;text-underline-offset:4px}
+.hero-art{height:360px}
+.art-circle,.art-stamp,.art-note{display:none!important}
+.art-photo{width:100%;height:340px;object-fit:cover;border:0;box-shadow:none}
+.benefits{background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee}
+.benefit-row{padding:17px 0;grid-template-columns:repeat(4,1fr)}
+.benefit{justify-content:flex-start;padding-left:18px;border-right:1px solid #eee}
+.benefit-icon{display:none}
+.benefit b{font:600 13px Arial!important;color:#222}
+.benefit small{font:12px Arial!important;color:#777}
+.section{padding:58px 0}
+.section-title,.content-copy h2{font:600 27px/1.25 Arial!important;letter-spacing:-.5px!important;color:#171717!important;margin:8px 0 0}
+.section-head{margin-bottom:24px}
+.section-desc{font:13px/1.7 Arial!important;color:#666}
+.category-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+.category-card{border:1px solid #e8e8e8;border-radius:2px;padding:18px;min-height:135px;background:#fff;transition:none}
+.category-card:hover{transform:none;box-shadow:none;border-color:#999}
+.category-card small{font:12px Arial!important;color:#777}
+.cat-symbol,.cat-arrow{display:none!important}
+.category-card h3{font:600 15px Arial!important;color:#171717;margin:12px 0 6px}
+.category-card p{font:13px/1.5 Arial!important;color:#777}
+.feature-band{background:#f7f7f7}
+.feature-band .section{padding:55px 0}
+.product-grid{gap:12px}
+.product-card{border:1px solid #e8e8e8;border-radius:2px;transition:none;background:#fff}
+.product-card:hover{transform:none;box-shadow:none}
+.product-img{height:190px;background:#f5f5f5}
+.product-img .tag{background:#fff;color:#555;font:11px Arial!important;letter-spacing:0!important;text-transform:none!important}
+.product-info{padding:14px}
+.product-cat{font:12px Arial!important;color:#777;letter-spacing:0!important;text-transform:none!important}
+.product-info h3{font:600 14px Arial!important;color:#171717;min-height:0;margin:8px 0 12px}
+.price{font:600 14px Arial!important;color:#171717}
+.add-btn{border:1px solid #ccc;background:#fff;color:#171717;border-radius:2px;font:12px Arial!important;padding:8px 10px}
+.add-btn:hover{background:#171717;color:#fff;border-color:#171717}
+.catalog-note{font:12px/1.6 Arial!important;color:#777}
+.promo{padding-bottom:55px}
+.promo-card{background:#f5f5f5;color:#171717;padding:28px;border:1px solid #e8e8e8}
+.promo-card h2{font:600 22px Arial!important;color:#171717}
+.promo-card p{font:13px/1.6 Arial!important;color:#666}
+.promo-card .btn{background:#171717!important;color:#fff!important}
+.page-hero{background:#f7f7f7;padding:42px 0}
+.breadcrumbs{font:12px Arial!important;color:#777;letter-spacing:0!important}
+.shop-layout{gap:22px}
+.filters{border:1px solid #e8e8e8;padding:17px}
+.filters h3,.filter-group b{font:600 14px Arial!important;color:#171717}
+.filter-group label{font:13px Arial!important;color:#555}
+.shop-toolbar p{font:13px Arial!important;color:#666}
+.shop-toolbar select{font:13px Arial;border:1px solid #ddd}
+.detail-info h1{font:600 28px Arial!important;color:#171717}
+.detail-info p,.detail-meta{font:13px/1.7 Arial!important;color:#666}
+.detail-photo{background:#f5f5f5}
+.detail-price{font:600 20px Arial!important;color:#171717}
+.cart-panel,.summary-panel,.form-panel{border:1px solid #e8e8e8;border-radius:2px}
+.cart-panel h2,.summary-panel h2,.form-panel h2{font:600 20px Arial!important;color:#171717}
+.cart-row h3{font:600 14px Arial!important;color:#171717}
+.cart-row p{font:13px Arial!important;color:#777}
+.content-image{object-fit:cover}
+.content-copy p{font:14px/1.7 Arial!important;color:#666}
+.value-card{border:1px solid #e8e8e8}
+.value-card b{font:600 14px Arial!important;color:#171717}
+.value-card p{font:13px/1.6 Arial!important;color:#666}
+.contact-info{background:#f5f5f5;color:#171717}
+.contact-info h2{font:600 23px Arial!important;color:#171717}
+.contact-info>p,.contact-point{font:13px/1.6 Arial!important;color:#555}
+.contact-point{border-color:#ddd}
+.contact-point small{font:12px Arial!important;color:#777}
+.faq summary{font:600 14px Arial!important;color:#171717}
+.faq p{font:13px/1.7 Arial!important;color:#666}
+.footer{background:#171717;color:#fff;padding:36px 0 20px}
+.footer .brandmark{border-color:#fff;color:#fff}
+.footer .brandname{color:#fff}
+.footer .brandsub{color:#bbb}
+.footer-intro{font:13px/1.7 Arial!important;color:#ccc}
+.footer-col b{font:600 13px Arial!important;letter-spacing:0!important;text-transform:none!important}
+.footer-col a,.footer-col p{font:13px Arial!important;color:#ccc}
+.footer-bottom{font:12px Arial!important;color:#aaa}
+.whatsapp-float{background:#171717;color:#fff;border-radius:2px;padding:12px 16px;box-shadow:none;font:13px Arial!important;letter-spacing:0!important}
+.whatsapp-float>span:first-child{display:none}
+.toast{background:#171717;font:13px Arial!important}
+@media(max-width:640px){
+ .header-main{height:64px;gap:10px}
+ .hero-grid{grid-template-columns:1fr;padding:35px 0 18px;gap:10px}
+ .hero h1{font-size:32px!important}
+ .hero-art{height:260px;transform:none;margin:0}
+ .art-photo{height:250px;width:100%}
+ .benefit-row{grid-template-columns:repeat(2,1fr);gap:14px}
+ .benefit{padding-left:0;border:0}
+ .section{padding:42px 0}
+ .section-title{font-size:23px!important}
+ .category-grid{grid-template-columns:repeat(2,1fr)}
+ .category-card{min-height:125px}
+ .product-img{height:145px}
+ .product-info h3{font-size:13px!important}
+ .promo-card{padding:22px}
+ .footer-top{gap:20px}
+ .whatsapp-float{right:12px;bottom:12px}
+}
+
 </style>
 </head>
 <body>
@@ -67,13 +202,13 @@ h1,h2,h3,.section-title,.hero h1,.page-hero h1,.content-copy h2,.detail-info h1,
 </section>
 <section class="page" id="page-shop"><div class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / SHOP</div><div class="eyebrow">The BEECO collection</div><h1>Everyday care,<br><em>thoughtfully chosen.</em></h1><p>Browse our sample range of health, personal care and home essentials. Contact the pharmacy to confirm availability before ordering.</p></div></div><div class="wrap section"><div class="shop-layout"><aside class="filters"><h3>Refine your search</h3><div class="filter-group"><b>Categories</b><label><input type="radio" name="category" value="All" checked onchange="renderShop()"> All products</label><label><input type="radio" name="category" value="Wellness" onchange="renderShop()"> Health & wellness</label><label><input type="radio" name="category" value="Personal Care" onchange="renderShop()"> Personal care</label><label><input type="radio" name="category" value="First Aid" onchange="renderShop()"> First aid</label><label><input type="radio" name="category" value="Devices" onchange="renderShop()"> Healthcare devices</label></div><div class="filter-group"><b>Availability</b><label><input type="checkbox" checked disabled> Ask store to confirm stock</label></div></aside><div><div class="shop-toolbar"><p id="resultCount">Showing all essentials</p><select id="sortProducts" onchange="renderShop()"><option value="featured">Sort: Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><div class="shop-grid" id="shopProducts"></div><p class="catalog-note">All listings are illustrative demo content. Please confirm actual product details, price and availability directly with the store.</p></div></div></div></section>
 <section class="page" id="page-product"><div class="wrap"><div class="breadcrumbs" style="padding-top:28px"><a href="#home">HOME</a> / <a href="#shop">SHOP</a> / PRODUCT</div><div class="product-detail" id="productDetail"></div></div></section>
-<section class="page" id="page-about"><div class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / ABOUT US</div><div class="eyebrow">A familiar face in your neighbourhood</div><h1>Good health begins<br><em>with good care.</em></h1><p>At BEECO CHEMIST, our aim is simple: make everyday healthcare feel more approachable, accessible and personal.</p></div></div><div class="wrap section"><div class="content-grid"><img class="content-image" src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=900&q=85" onerror="this.src='https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=900&q=85'" alt="Pharmacy shelves"><div class="content-copy"><div class="eyebrow">Our approach</div><h2>More than a place to pick up essentials.</h2><p>We believe a neighbourhood pharmacy should be a welcoming place to ask questions, find everyday essentials and get clear guidance on what to do next.</p><p>Our team is here to help you check product availability and direct medicine-related questions to a qualified pharmacist.</p><a class="btn" href="#contact">Meet our team ↗</a></div></div><div class="value-grid"><div class="value-card"><b>People first</b><p>Friendly service and thoughtful attention to every enquiry.</p></div><div class="value-card"><b>Responsible care</b><p>Medicine enquiries are handled with appropriate professional checks.</p></div><div class="value-card"><b>Part of the community</b><p>Everyday essentials and support, closer to where you live.</p></div></div></div></section>
-<section class="page" id="page-contact"><div class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / CONTACT</div><div class="eyebrow">We’d love to hear from you</div><h1>Let’s talk about<br><em>what you need.</em></h1><p>Ask about a product, check store details or send a general enquiry. Our team will be happy to help.</p></div></div><div class="wrap contact-layout"><div class="contact-info"><h2>Come say hello.</h2><p>Our pharmacy team is here to help with everyday product enquiries and guide you to the right support.</p><div class="contact-point">⌖ &nbsp; Visit our pharmacy<small>Store address to be added</small></div><div class="contact-point">☎ &nbsp; Call or WhatsApp<small>Store phone number to be added</small></div><div class="contact-point">◷ &nbsp; Opening hours<small>Store timings to be confirmed</small></div><div class="contact-point">✉ &nbsp; Email<small>Email address to be added</small></div></div><div class="form-panel"><h2>Send an enquiry</h2><form id="contactForm" onsubmit="sendContact(event)"><div class="form-grid"><div class="field"><label>Your name</label><input id="contactName" required placeholder="Full name"></div><div class="field"><label>Phone number</label><input id="contactPhone" required inputmode="tel" placeholder="Mobile number"></div><div class="field full"><label>What can we help with?</label><select id="contactSubject"><option>Product availability</option><option>General enquiry</option><option>Prescription enquiry</option><option>Store information</option></select></div><div class="field full"><label>Message</label><textarea id="contactMessage" required placeholder="Write your enquiry..."></textarea></div></div><div class="notice">This demo enquiry opens WhatsApp with your message. No information is stored on this website.</div><button class="btn" type="submit">Send enquiry via WhatsApp ↗</button></form></div></div><div class="wrap section" style="padding-top:0"><div class="eyebrow">A few quick answers</div><h2 class="section-title">Frequently asked questions.</h2><div class="faq"><details><summary>Can I check whether a product is in stock?</summary><p>Yes. Send the product name to the pharmacy team and confirm current stock before visiting or placing an order.</p></details><details><summary>Can I order prescription medicines online?</summary><p>Prescription medicines require a valid prescription and pharmacist review. This demo website does not support direct online dispensing.</p></details><details><summary>Are the products and prices shown here final?</summary><p>No. This is a demonstration catalogue. Actual inventory, prices and availability must be supplied and confirmed by the store.</p></details></div></div></section>
-<section class="page" id="page-cart"><div class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / YOUR BAG</div><div class="eyebrow">Your selection</div><h1>Your shopping <em>bag.</em></h1><p>Review your selected demo catalogue items and send an enquiry to the pharmacy.</p></div></div><div class="wrap cart-layout"><div class="cart-panel"><h2>Items in your bag</h2><div id="cartItems"></div></div><aside class="summary-panel"><h2>Order summary</h2><div id="cartSummary"></div><a class="btn" style="width:100%;margin-top:15px" href="#checkout" id="checkoutBtn">Continue to enquiry ↗</a><p class="catalog-note">This is an enquiry flow, not a confirmed online purchase. The pharmacy will confirm stock, price and fulfilment.</p></aside></div></section>
-<section class="page" id="page-checkout"><div class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / BAG / ENQUIRY</div><div class="eyebrow">Almost there</div><h1>Send your <em>enquiry.</em></h1><p>Share your contact details so the pharmacy can respond about your selected items.</p></div></div><div class="wrap cart-layout"><div class="form-panel"><h2>Your details</h2><form id="checkoutForm" onsubmit="sendOrder(event)"><div class="form-grid"><div class="field"><label>Full name</label><input id="buyerName" required placeholder="Your name"></div><div class="field"><label>Mobile number</label><input id="buyerPhone" required inputmode="tel" placeholder="10-digit mobile number"></div><div class="field full"><label>Delivery / pickup preference</label><select id="buyerMethod"><option>I'll confirm with the store</option><option>Store pickup enquiry</option><option>Delivery availability enquiry</option></select></div><div class="field full"><label>Address or additional notes (optional)</label><textarea id="buyerAddress" placeholder="Your area, preferred time or any notes"></textarea></div></div><div class="notice">Your details and item list are passed to WhatsApp only when you tap the button. This demo does not take payment or confirm an order.</div><button class="btn" type="submit">Send order enquiry ↗</button></form></div><aside class="summary-panel"><h2>Your selected items</h2><div id="checkoutSummary"></div></aside></div></section>
+<section class="page" id="page-about"><div class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / ABOUT US</div><div class="eyebrow">A familiar face in your neighbourhood</div><h1>Good health begins<br><em>with good care.</em></h1><p>At BEECO CHEMIST, our aim is simple: make everyday healthcare feel more approachable, accessible and personal.</p></div></div><div class="wrap section"><div class="content-grid"><img class="content-image" src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=900&q=85" onerror="this.src='https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=900&q=85'" alt="Pharmacy shelves"><div class="content-copy"><div class="eyebrow">Our approach</div><h2>More than a place to pick up essentials.</h2><p>We believe a neighbourhood pharmacy should be a welcoming place to ask questions, find everyday essentials and get clear guidance on what to do next.</p><p>Our team is here to help you check product availability and direct medicine-related questions to a qualified pharmacist.</p><a class="btn" href="#contact">Meet our team</a></div></div><div class="value-grid"><div class="value-card"><b>People first</b><p>Friendly service and thoughtful attention to every enquiry.</p></div><div class="value-card"><b>Responsible care</b><p>Medicine enquiries are handled with appropriate professional checks.</p></div><div class="value-card"><b>Part of the community</b><p>Everyday essentials and support, closer to where you live.</p></div></div></div></section>
+<section class="page" id="page-contact"><div class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / CONTACT</div><div class="eyebrow">We’d love to hear from you</div><h1>Let’s talk about<br><em>what you need.</em></h1><p>Ask about a product, check store details or send a general enquiry. Our team will be happy to help.</p></div></div><div class="wrap contact-layout"><div class="contact-info"><h2>Come say hello.</h2><p>Our pharmacy team is here to help with everyday product enquiries and guide you to the right support.</p><div class="contact-point">Visit our pharmacy<small>Store address to be added</small></div><div class="contact-point">Call or WhatsApp<small>Store phone number to be added</small></div><div class="contact-point">Opening hours<small>Store timings to be confirmed</small></div><div class="contact-point">Email<small>Email address to be added</small></div></div><div class="form-panel"><h2>Send an enquiry</h2><form id="contactForm" onsubmit="sendContact(event)"><div class="form-grid"><div class="field"><label>Your name</label><input id="contactName" required placeholder="Full name"></div><div class="field"><label>Phone number</label><input id="contactPhone" required inputmode="tel" placeholder="Mobile number"></div><div class="field full"><label>What can we help with?</label><select id="contactSubject"><option>Product availability</option><option>General enquiry</option><option>Prescription enquiry</option><option>Store information</option></select></div><div class="field full"><label>Message</label><textarea id="contactMessage" required placeholder="Write your enquiry..."></textarea></div></div><div class="notice">This demo enquiry opens WhatsApp with your message. No information is stored on this website.</div><button class="btn" type="submit">Send enquiry via WhatsApp</button></form></div></div><div class="wrap section" style="padding-top:0"><div class="eyebrow">A few quick answers</div><h2 class="section-title">Frequently asked questions.</h2><div class="faq"><details><summary>Can I check whether a product is in stock?</summary><p>Yes. Send the product name to the pharmacy team and confirm current stock before visiting or placing an order.</p></details><details><summary>Can I order prescription medicines online?</summary><p>Prescription medicines require a valid prescription and pharmacist review. This demo website does not support direct online dispensing.</p></details><details><summary>Are the products and prices shown here final?</summary><p>No. This is a demonstration catalogue. Actual inventory, prices and availability must be supplied and confirmed by the store.</p></details></div></div></section>
+<section class="page" id="page-cart"><div class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / YOUR BAG</div><div class="eyebrow">Your selection</div><h1>Your shopping <em>bag.</em></h1><p>Review your selected demo catalogue items and send an enquiry to the pharmacy.</p></div></div><div class="wrap cart-layout"><div class="cart-panel"><h2>Items in your bag</h2><div id="cartItems"></div></div><aside class="summary-panel"><h2>Order summary</h2><div id="cartSummary"></div><a class="btn" style="width:100%;margin-top:15px" href="#checkout" id="checkoutBtn">Continue to enquiry</a><p class="catalog-note">This is an enquiry flow, not a confirmed online purchase. The pharmacy will confirm stock, price and fulfilment.</p></aside></div></section>
+<section class="page" id="page-checkout"><div class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / BAG / ENQUIRY</div><div class="eyebrow">Almost there</div><h1>Send your <em>enquiry.</em></h1><p>Share your contact details so the pharmacy can respond about your selected items.</p></div></div><div class="wrap cart-layout"><div class="form-panel"><h2>Your details</h2><form id="checkoutForm" onsubmit="sendOrder(event)"><div class="form-grid"><div class="field"><label>Full name</label><input id="buyerName" required placeholder="Your name"></div><div class="field"><label>Mobile number</label><input id="buyerPhone" required inputmode="tel" placeholder="10-digit mobile number"></div><div class="field full"><label>Delivery / pickup preference</label><select id="buyerMethod"><option>I'll confirm with the store</option><option>Store pickup enquiry</option><option>Delivery availability enquiry</option></select></div><div class="field full"><label>Address or additional notes (optional)</label><textarea id="buyerAddress" placeholder="Your area, preferred time or any notes"></textarea></div></div><div class="notice">Your details and item list are passed to WhatsApp only when you tap the button. This demo does not take payment or confirm an order.</div><button class="btn" type="submit">Send order enquiry</button></form></div><aside class="summary-panel"><h2>Your selected items</h2><div id="checkoutSummary"></div></aside></div></section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="#home"><span class="brandmark">B</span><span><span class="brandname">BEECO CHEMIST</span><small class="brandsub">PHARMACY · HEALTH · WELLNESS</small></span></a><p class="footer-intro">Thoughtful care for everyday wellbeing. Here for you and your family, close to home.</p></div><div class="footer-col"><b>Explore</b><a href="#home">Home</a><a href="#shop">Shop all</a><a href="#about">Our story</a><a href="#contact">Contact us</a></div><div class="footer-col"><b>Categories</b><a href="#shop?category=Wellness">Health & wellness</a><a href="#shop?category=Personal Care">Personal care</a><a href="#shop?category=First Aid">First aid</a><a href="#shop?category=Devices">Healthcare devices</a></div><div class="footer-col"><b>Get in touch</b><p>Store address to be added</p><p>Phone number to be added</p><a href="#contact">Send an enquiry ↗</a></div></div><div class="footer-bottom"><span>© 2026 BEECO CHEMIST. All rights reserved.</span><span>DEMO STORE · DETAILS TO BE CONFIGURED</span></div></div></footer>
-<a class="whatsapp-float" href="https://wa.me/?text=Hello%20BEECO%20CHEMIST%2C%20I%20have%20an%20enquiry." target="_blank" rel="noreferrer"><span>◉</span><span class="wa-label">Chat with us</span></a><div class="toast" id="toast"></div>
+<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="#home"><span class="brandmark">B</span><span><span class="brandname">BEECO CHEMIST</span><small class="brandsub">PHARMACY · HEALTH · WELLNESS</small></span></a><p class="footer-intro">Thoughtful care for everyday wellbeing. Here for you and your family, close to home.</p></div><div class="footer-col"><b>Explore</b><a href="#home">Home</a><a href="#shop">Shop all</a><a href="#about">Our story</a><a href="#contact">Contact us</a></div><div class="footer-col"><b>Categories</b><a href="#shop?category=Wellness">Health & wellness</a><a href="#shop?category=Personal Care">Personal care</a><a href="#shop?category=First Aid">First aid</a><a href="#shop?category=Devices">Healthcare devices</a></div><div class="footer-col"><b>Get in touch</b><p>Store address to be added</p><p>Phone number to be added</p><a href="#contact">Send an enquiry</a></div></div><div class="footer-bottom"><span>© 2026 BEECO CHEMIST. All rights reserved.</span><span>DEMO STORE · DETAILS TO BE CONFIGURED</span></div></div></footer>
+<a class="whatsapp-float" href="https://wa.me/?text=Hello%20BEECO%20CHEMIST%2C%20I%20have%20an%20enquiry." target="_blank" rel="noreferrer"><span>◉</span><span class="wa-label">WhatsApp</span></a><div class="toast" id="toast"></div>
 <script>
 const STORE_WHATSAPP = ""; // Add store WhatsApp number with country code, digits only, e.g. 919876543210
 const PRODUCTS = [
@@ -97,10 +232,10 @@ function toast(t){let el=document.getElementById("toast");el.textContent=t;el.cl
 function goCategory(c){location.hash="shop?category="+encodeURIComponent(c)}
 function renderHome(){document.getElementById("homeProducts").innerHTML=PRODUCTS.slice(0,4).map(productCard).join("")}
 function renderShop(){let q=document.getElementById("globalSearch").value.toLowerCase();let cat=document.querySelector('input[name="category"]:checked');let category=cat?cat.value:"All";let list=PRODUCTS.filter(p=>(category==="All"||p.category===category)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)||p.tag.toLowerCase().includes(q)));let sort=document.getElementById("sortProducts").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);document.getElementById("resultCount").textContent="Showing "+list.length+" sample products";document.getElementById("shopProducts").innerHTML=list.length?list.map(productCard).join(""):'<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">⌕</div><h3>No products found</h3><p>Try another search or category.</p></div>'}
-function openProduct(id){currentProduct=PRODUCTS.find(p=>p.id===id);if(!currentProduct)return;let p=currentProduct;document.getElementById("productDetail").innerHTML='<div class="detail-photo"><img src="'+p.img+'" alt="'+p.name+'"></div><div class="detail-info"><div class="product-cat">'+p.category+' / '+p.tag+'</div><h1>'+p.name+'</h1><div class="detail-price">'+money(p.price)+' <span style="font-size:13px;color:#9aa49a;text-decoration:line-through">'+money(p.old)+'</span></div><p>'+p.desc+'</p><div class="detail-meta">✓ Sample catalogue item<br>✓ Availability and final price to be confirmed<br>✓ Enquiry handled by pharmacy team</div><div class="qty-row"><div class="qty-control"><button onclick="changeDetailQty(-1)">−</button><span id="detailQty">1</span><button onclick="changeDetailQty(1)">+</button></div><button class="btn" onclick="addDetailToCart()">Add to bag ↗</button></div><a class="textlink" href="#contact">Ask the pharmacy about this item</a></div>';location.hash="product"}
+function openProduct(id){currentProduct=PRODUCTS.find(p=>p.id===id);if(!currentProduct)return;let p=currentProduct;document.getElementById("productDetail").innerHTML='<div class="detail-photo"><img src="'+p.img+'" alt="'+p.name+'"></div><div class="detail-info"><div class="product-cat">'+p.category+' / '+p.tag+'</div><h1>'+p.name+'</h1><div class="detail-price">'+money(p.price)+' <span style="font-size:13px;color:#9aa49a;text-decoration:line-through">'+money(p.old)+'</span></div><p>'+p.desc+'</p><div class="detail-meta">✓ Sample catalogue item<br>✓ Availability and final price to be confirmed<br>✓ Enquiry handled by pharmacy team</div><div class="qty-row"><div class="qty-control"><button onclick="changeDetailQty(-1)">−</button><span id="detailQty">1</span><button onclick="changeDetailQty(1)">+</button></div><button class="btn" onclick="addDetailToCart()">Add to bag</button></div><a class="textlink" href="#contact">Ask the pharmacy about this item</a></div>';location.hash="product"}
 function changeDetailQty(n){let el=document.getElementById("detailQty");el.textContent=Math.max(1,Math.min(20,Number(el.textContent)+n))}
 function addDetailToCart(){addToCart(currentProduct.id,Number(document.getElementById("detailQty").textContent));location.hash="cart"}
-function renderCart(){let root=document.getElementById("cartItems");if(!cart.length){root.innerHTML='<div class="empty-state"><div class="empty-icon">♧</div><h3>Your bag is waiting.</h3><p>You haven’t added any essentials yet. Explore the sample catalogue to get started.</p><a class="btn" href="#shop">Explore products ↗</a></div>';document.getElementById("cartSummary").innerHTML='<div class="cart-total grand"><span>Subtotal</span><b>₹0</b></div>';document.getElementById("checkoutBtn").style.display="none";return}document.getElementById("checkoutBtn").style.display="flex";root.innerHTML=cart.map(x=>{let p=PRODUCTS.find(y=>y.id===x.id);return '<div class="cart-row"><img src="'+p.img+'" alt=""><div><h3>'+p.name+'</h3><p>'+money(p.price)+' · Qty '+x.qty+'</p><button class="remove" onclick="removeCart(\''+p.id+'\')">Remove</button></div><b style="font:600 12px var(--head)">'+money(p.price*x.qty)+'</b></div>'}).join("");let total=cart.reduce((a,x)=>a+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0);document.getElementById("cartSummary").innerHTML='<div class="cart-total"><span>Items</span><b>'+cart.reduce((a,x)=>a+x.qty,0)+'</b></div><div class="cart-total grand"><span>Indicative total</span><b>'+money(total)+'</b></div><p class="catalog-note">Final prices and stock are confirmed by the pharmacy.</p>'}
+function renderCart(){let root=document.getElementById("cartItems");if(!cart.length){root.innerHTML='<div class="empty-state"><div class="empty-icon">♧</div><h3>Your bag is waiting.</h3><p>You haven’t added any essentials yet. Explore the sample catalogue to get started.</p><a class="btn" href="#shop">Explore products</a></div>';document.getElementById("cartSummary").innerHTML='<div class="cart-total grand"><span>Subtotal</span><b>₹0</b></div>';document.getElementById("checkoutBtn").style.display="none";return}document.getElementById("checkoutBtn").style.display="flex";root.innerHTML=cart.map(x=>{let p=PRODUCTS.find(y=>y.id===x.id);return '<div class="cart-row"><img src="'+p.img+'" alt=""><div><h3>'+p.name+'</h3><p>'+money(p.price)+' · Qty '+x.qty+'</p><button class="remove" onclick="removeCart(\''+p.id+'\')">Remove</button></div><b style="font:600 12px var(--head)">'+money(p.price*x.qty)+'</b></div>'}).join("");let total=cart.reduce((a,x)=>a+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0);document.getElementById("cartSummary").innerHTML='<div class="cart-total"><span>Items</span><b>'+cart.reduce((a,x)=>a+x.qty,0)+'</b></div><div class="cart-total grand"><span>Indicative total</span><b>'+money(total)+'</b></div><p class="catalog-note">Final prices and stock are confirmed by the pharmacy.</p>'}
 function removeCart(id){cart=cart.filter(x=>x.id!==id);saveCart();renderCart()}
 function renderCheckout(){let total=cart.reduce((a,x)=>a+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0);document.getElementById("checkoutSummary").innerHTML=cart.length?cart.map(x=>{let p=PRODUCTS.find(y=>y.id===x.id);return '<div class="cart-total"><span>'+p.name+' × '+x.qty+'</span><b>'+money(p.price*x.qty)+'</b></div>'}).join("")+'<div class="cart-total grand"><span>Indicative total</span><b>'+money(total)+'</b></div>':'<p class="catalog-note">Your bag is empty. <a href="#shop">Browse products</a></p>'}
 function whatsappUrl(message){let base=STORE_WHATSAPP?"https://wa.me/"+STORE_WHATSAPP:"https://wa.me/";return base+"?text="+encodeURIComponent(message)}
