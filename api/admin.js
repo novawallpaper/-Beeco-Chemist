@@ -8,7 +8,8 @@ const sign=s=>crypto.createHmac("sha256",process.env.ADMIN_SESSION_SECRET||"").u
 const cookie=(v,max)=>`admin_session=${v}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${max}`;
 async function schema(){
  await q(`CREATE TABLE IF NOT EXISTS beeco_admin(id bigserial primary key, username text unique not null, password_hash text not null, salt text not null, created_at timestamptz default now())`);
- await q(`CREATE TABLE IF NOT EXISTS beeco_products(id text primary key,name text not null,category text not null,price numeric(10,2) not null,old_price numeric(10,2),image_url text,tag text,updated_at timestamptz default now())`);
+ await q(`CREATE TABLE IF NOT EXISTS beeco_products(id text primary key,name text not null,category text not null,price numeric(10,2) not null,old_price numeric(10,2),image_url text,tag text,description text,updated_at timestamptz default now())`);
+ await q("ALTER TABLE beeco_products ADD COLUMN IF NOT EXISTS description text");
  await q(`CREATE TABLE IF NOT EXISTS beeco_settings(key text primary key,value text not null,updated_at timestamptz default now())`);
  await q(`CREATE TABLE IF NOT EXISTS beeco_site_content(id integer primary key default 1 check(id=1),content jsonb not null default '{}'::jsonb,updated_at timestamptz default now())`);
 }
@@ -20,7 +21,7 @@ export default async function handler(req,res){
   await schema();
   const action=req.query?.action||new URL(req.url,"http://local").searchParams.get("action");
   if(req.method==="GET"&&action==="site"){const r=await q("select content from beeco_site_content where id=1");return send(res,200,{content:r.rows[0]?.content||{}})}
-  if(req.method==="GET"&&action==="products_public"){const r=await q("select id,name,category,price,old_price as old,image_url as img,tag from beeco_products order by name");return send(res,200,{products:r.rows})}
+  if(req.method==="GET"&&action==="products_public"){const r=await q("select id,name,category,price,old_price as old,image_url as img,tag,description from beeco_products order by name");return send(res,200,{products:r.rows})}
   if(req.method==="GET"&&action==="status"){const r=await q("select count(*)::int n from beeco_admin");return send(res,200,{setupRequired:r.rows[0].n===0})}
   if(req.method==="POST"&&action==="setup"){
    const {username,password,setupToken}=req.body||{};
@@ -39,10 +40,10 @@ export default async function handler(req,res){
   if(!(await admin(req)))return send(res,401,{error:"Please login"});
   if(req.method==="GET"&&action==="me")return send(res,200,{ok:true});
   if(req.method==="POST"&&action==="site"){const content=req.body?.content;if(!content||typeof content!=="object"||Array.isArray(content))return send(res,400,{error:"Invalid site content"});const raw=JSON.stringify(content);if(raw.length>200000)return send(res,413,{error:"Content is too large"});await q("insert into beeco_site_content(id,content) values(1,$1::jsonb) on conflict(id) do update set content=excluded.content,updated_at=now()",[raw]);return send(res,200,{ok:true})}
-  if(req.method==="GET"&&action==="products"){const r=await q("select id,name,category,price,old_price as old,image_url,tag from beeco_products order by name");return send(res,200,{products:r.rows})}
+  if(req.method==="GET"&&action==="products"){const r=await q("select id,name,category,price,old_price as old,image_url,tag,description from beeco_products order by name");return send(res,200,{products:r.rows})}
   if(req.method==="POST"&&action==="products"){
-   const {id,name,category,price,old,image_url,tag}=req.body||{};if(!id||!name||!category||!Number.isFinite(Number(price)))return send(res,400,{error:"Missing required product details"});
-   await q(`insert into beeco_products(id,name,category,price,old_price,image_url,tag) values($1,$2,$3,$4,$5,$6,$7) on conflict(id) do update set name=excluded.name,category=excluded.category,price=excluded.price,old_price=excluded.old_price,image_url=excluded.image_url,tag=excluded.tag,updated_at=now()`,[id,name,category,price,old||null,image_url||null,tag||null]);return send(res,200,{ok:true});
+   const {id,name,category,price,old,image_url,tag,description}=req.body||{};if(!id||!name||!category||!Number.isFinite(Number(price)))return send(res,400,{error:"Missing required product details"});
+   await q(`insert into beeco_products(id,name,category,price,old_price,image_url,tag,description) values($1,$2,$3,$4,$5,$6,$7,$8) on conflict(id) do update set name=excluded.name,category=excluded.category,price=excluded.price,old_price=excluded.old_price,image_url=excluded.image_url,tag=excluded.tag,description=excluded.description,updated_at=now()`,[id,name,category,price,old||null,image_url||null,tag||null,description||null]);return send(res,200,{ok:true});
   }
   if(req.method==="DELETE"&&action==="products"){const id=new URL(req.url,"http://local").searchParams.get("id");await q("delete from beeco_products where id=$1",[id]);return send(res,200,{ok:true})}
   return send(res,404,{error:"Not found"});
