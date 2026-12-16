@@ -8,6 +8,7 @@
     "dev": "vite"
   },
   "dependencies": {
-    "vite": "latest"
+    "vite": "latest",
+    "pg": "^8.16.3"
   }
 }
