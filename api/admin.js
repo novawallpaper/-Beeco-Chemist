@@ -34,7 +34,7 @@ export default async function handler(req,res){
   }
   if(req.method==="POST"&&action==="register"){
    const {email,name,password}=req.body||{};const em=String(email||"").trim().toLowerCase();
-   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(em)||!String(name||"").trim()||typeof password!=="string"||password.length<10)return send(res,400,{error:"Enter a valid email, name and password of at least 10 characters"});
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||!String(name||"").trim()||typeof password!=="string"||password.length<10)return send(res,400,{error:"Enter a valid email, name and password of at least 10 characters"});
    const salt=crypto.randomBytes(16).toString("hex");try{await q("insert into beeco_customers(email,name,password_hash,salt) values($1,$2,$3,$4)",[em,String(name).trim().slice(0,100),hash(password,salt),salt])}catch{return send(res,409,{error:"An account with this email already exists"})}
    const payload=b64(JSON.stringify({u:em,role:"customer",exp:Date.now()+8*60*60*1000}));return send(res,201,{ok:true,role:"customer",name:String(name).trim()},{ "Set-Cookie":cookie(payload+"."+sign(payload),28800)});
   }
@@ -49,8 +49,7 @@ export default async function handler(req,res){
   if(req.method==="GET"&&action==="me"){const current=session(req);return current?send(res,200,{ok:true,role:current.role||"admin",username:current.u}):send(res,401,{error:"Please login"})}
   if(req.method==="POST"&&(action==="logout"||action==="account_logout"))return send(res,200,{ok:true},{ "Set-Cookie":cookie("",0)});
   if(req.method==="POST"&&action==="logout")return send(res,200,{ok:true},{"Set-Cookie":cookie("",0)});
-  if(!(await admin(req)))return send(res,401,{error:"Please login"});
-  if(req.method==="GET"&&action==="me")return send(res,200,{ok:true});
+  const current=session(req);if(!current||current.role!=="admin")return send(res,401,{error:"Please login as store admin"});
   if(req.method==="POST"&&action==="site"){const content=req.body?.content;if(!content||typeof content!=="object"||Array.isArray(content))return send(res,400,{error:"Invalid site content"});const raw=JSON.stringify(content);if(raw.length>200000)return send(res,413,{error:"Content is too large"});await q("insert into beeco_site_content(id,content) values(1,$1::jsonb) on conflict(id) do update set content=excluded.content,updated_at=now()",[raw]);return send(res,200,{ok:true})}
   if(req.method==="GET"&&action==="products"){const r=await q("select id,name,category,price,old_price as old,image_url,tag,description from beeco_products order by name");return send(res,200,{products:r.rows})}
   if(req.method==="POST"&&action==="products"){
