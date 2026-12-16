@@ -12,7 +12,7 @@ async function schema(){
  await q(`CREATE TABLE IF NOT EXISTS beeco_settings(key text primary key,value text not null,updated_at timestamptz default now())`);
 }
 function send(res,status,data,extra={}){res.statusCode=status;res.setHeader("Content-Type","application/json");Object.entries(extra).forEach(([k,v])=>res.setHeader(k,v));res.end(JSON.stringify(data))}
-async function admin(req){const raw=(req.headers.cookie||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("admin_session="))?.slice(14);if(!raw)return false;const [payload,mac]=raw.split(".");if(!payload||!mac||!crypto.timingSafeEqual(Buffer.from(mac),Buffer.from(sign(payload))))return false;try{const d=JSON.parse(Buffer.from(payload,"base64url").toString());return d.exp>Date.now()}catch{return false}}
+async function admin(req){const raw=(req.headers.cookie||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("admin_session="))?.slice(14);if(!raw)return false;const [payload,mac]=raw.split(".");if(!payload||!mac)return false;const got=Buffer.from(mac),expected=Buffer.from(sign(payload));if(got.length!==expected.length||!crypto.timingSafeEqual(got,expected))return false;try{const d=JSON.parse(Buffer.from(payload,"base64url").toString());return d.exp>Date.now()}catch{return false}}
 function hash(pass,salt){return crypto.scryptSync(pass,salt,64).toString("hex")}
 export default async function handler(req,res){
  try{
