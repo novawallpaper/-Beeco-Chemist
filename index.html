@@ -243,7 +243,7 @@ p,.hero-copy>p,.page-hero p,.section-desc,.content-copy p,.detail-info p,.contac
 <section class="page" id="page-checkout"><div class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / BAG / ENQUIRY</div><div class="eyebrow">Almost there</div><h1>Send your <em>enquiry.</em></h1><p>Share your contact details so the pharmacy can respond about your selected items.</p></div></div><div class="wrap cart-layout"><div class="form-panel"><h2>Your details</h2><form id="checkoutForm" onsubmit="sendOrder(event)"><div class="form-grid"><div class="field"><label>Full name</label><input id="buyerName" required placeholder="Your name"></div><div class="field"><label>Mobile number</label><input id="buyerPhone" required inputmode="tel" placeholder="10-digit mobile number"></div><div class="field full"><label>Delivery / pickup preference</label><select id="buyerMethod"><option>I'll confirm with the store</option><option>Store pickup enquiry</option><option>Delivery availability enquiry</option></select></div><div class="field full"><label>Address or additional notes (optional)</label><textarea id="buyerAddress" placeholder="Your area, preferred time or any notes"></textarea></div></div><div class="notice">Your details and item list are passed to WhatsApp only when you tap the button. This demo does not take payment or confirm an order.</div><button class="btn" type="submit">Send order enquiry</button></form></div><aside class="summary-panel"><h2>Your selected items</h2><div id="checkoutSummary"></div></aside></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="#home"><span class="brandmark">B</span><span><span class="brandname">BEECO CHEMIST</span><small class="brandsub">PHARMACY · HEALTH · WELLNESS</small></span></a><p class="footer-intro">Thoughtful care for everyday wellbeing. Here for you and your family, close to home.</p></div><div class="footer-col"><b>Explore</b><a href="#home">Home</a><a href="#shop">Shop all</a><a href="#about">Our story</a><a href="#contact">Contact us</a></div><div class="footer-col"><b>Categories</b><a href="#shop?category=Wellness">Health & wellness</a><a href="#shop?category=Personal Care">Personal care</a><a href="#shop?category=First Aid">First aid</a><a href="#shop?category=Devices">Healthcare devices</a></div><div class="footer-col"><b>Get in touch</b><p>Store address to be added</p><p>Phone number to be added</p><a href="#contact">Send an enquiry</a></div></div><div class="footer-bottom"><span>© 2026 BEECO CHEMIST. All rights reserved.</span><span>DEMO STORE · DETAILS TO BE CONFIGURED</span></div></div></footer>
-<a class="whatsapp-float" href="https://wa.me/919818887467?text=Hello%20BEECO%20CHEMIST%2C%20I%20have%20an%20enquiry." target="_blank" rel="noreferrer"><span>◉</span><span class="wa-label">WhatsApp</span></a><div class="toast" id="toast"></div>
+<a class="whatsapp-float" id="whatsappFloat" href="https://wa.me/919818887467?text=Hello%20BEECO%20CHEMIST%2C%20I%20have%20an%20enquiry." target="_blank" rel="noreferrer" aria-label="Chat with BEECO CHEMIST on WhatsApp" title="Drag to move · Tap to chat"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.02 3.2A12.55 12.55 0 0 0 5.2 22.1L3.5 28.3l6.35-1.66A12.55 12.55 0 1 0 16.02 3.2Zm0 22.85c-1.9 0-3.76-.5-5.38-1.46l-.39-.23-3.77.99 1.01-3.68-.25-.4a10.37 10.37 0 1 1 8.78 4.78Zm5.69-7.77c-.31-.16-1.84-.91-2.13-1.01-.29-.11-.5-.16-.71.16-.21.31-.81 1.01-.99 1.22-.18.21-.36.23-.67.08-.31-.16-1.31-.48-2.5-1.53-.92-.82-1.54-1.84-1.72-2.15-.18-.31-.02-.48.14-.63.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.11-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.33-.26-.61-.52-.53-.71-.54h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.03 1.29 3.24c.16.21 2.22 3.39 5.37 4.75.75.32 1.33.51 1.78.65.75.24 1.43.21 1.97.13.6-.09 1.84-.75 2.1-1.48.26-.73.26-1.35.18-1.48-.08-.13-.29-.21-.6-.37Z"/></svg><span class="wa-label">WhatsApp</span></a><div class="toast" id="toast"></div>
 <div class="account-modal" id="accountModal" aria-hidden="true">
  <div class="account-backdrop" onclick="closeAccount()"></div>
  <section class="account-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
@@ -339,4 +339,61 @@ document.getElementById("accountForm").addEventListener("submit",async e=>{e.pre
 async function accountLogout(){await fetch("/api/admin?action=account_logout",{method:"POST",credentials:"same-origin"});document.getElementById("accountForm").classList.remove("hidden");document.getElementById("accountSwitch").classList.remove("hidden");document.getElementById("accountLogout").classList.add("hidden");setAccountMode("login");document.getElementById("accountLink").querySelector("span").textContent="Login";closeAccount()}
 \napplyAdminContent();loadAdminProducts();
 </script>
+
+<style id="beeco-refined-ui">
+/* Softer storefront: fewer visible boxes, more breathing room */
+.category-card{background:transparent;border:0;border-bottom:1px solid #dce5da;padding:22px 18px;min-height:155px;box-shadow:none}
+.category-card:hover{background:#f0f4ed;border:0;border-bottom:1px solid #9db39d;box-shadow:none;transform:translateY(-2px)}
+.product-card{background:transparent;border:0;border-bottom:1px solid #e1e8df;box-shadow:none}
+.product-card:hover{background:#fff;box-shadow:0 12px 28px rgba(25,55,39,.07);transform:translateY(-2px)}
+.product-info{padding:15px 8px 18px}
+.product-img{background:#eef2eb}
+.filters{background:transparent;border:0;border-right:1px solid #e1e8df;padding:12px 22px 12px 0}
+.filter-group{border-top:1px solid #e1e8df}
+.cart-panel,.summary-panel,.form-panel{background:transparent;border:0;border-top:1px solid #dfe6dd;padding:22px 0}
+.value-card{background:transparent;border:0;border-top:1px solid #dfe6dd;padding:20px 8px}
+.detail-photo{background:#eef2eb}
+.detail-meta{border-color:#dfe6dd}
+.field input,.field textarea,.field select{border:0;border-bottom:1px solid #cfdacf;background:#f4f6f1;border-radius:0}
+.field input:focus,.field textarea:focus{border-color:#78947c;background:#fff}
+.shop-toolbar select{border:0;border-bottom:1px solid #cfdacf;background:transparent}
+.btn,.add-btn{border-radius:3px}
+.whatsapp-float{position:fixed;left:auto;top:auto;right:22px;bottom:22px;width:auto;height:54px;min-width:54px;border-radius:999px;background:#25D366;color:#fff;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 24px rgba(18,90,49,.25);font:700 12px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;z-index:9999;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.whatsapp-float:active{cursor:grabbing}
+.whatsapp-float svg{display:block;width:27px;height:27px;flex:none}
+.whatsapp-float .wa-label{display:inline!important;font-size:12px!important;color:#fff!important}
+.whatsapp-float.dragging{transition:none!important;opacity:.92;box-shadow:0 12px 30px rgba(18,90,49,.32)}
+@media(max-width:640px){
+ .category-card{padding:16px 12px;min-height:140px}
+ .filters{border-right:0;border-bottom:1px solid #e1e8df;padding:10px 0}
+ .product-info{padding:10px 5px 14px}
+ .whatsapp-float{right:14px;bottom:14px;height:52px;min-width:52px;padding:0 15px}
+}
+</style>
+<script>
+(function(){
+ const el=document.getElementById('whatsappFloat');if(!el)return;
+ let startX=0,startY=0,originX=0,originY=0,moved=false,active=false;
+ el.addEventListener('pointerdown',function(e){
+  if(e.button!==undefined&&e.button!==0)return;
+  const r=el.getBoundingClientRect();startX=e.clientX;startY=e.clientY;originX=r.left;originY=r.top;moved=false;active=true;
+  el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.right='auto';el.style.bottom='auto';
+  el.classList.add('dragging');try{el.setPointerCapture(e.pointerId)}catch(_){}
+ });
+ el.addEventListener('pointermove',function(e){
+  if(!active)return;
+  const dx=e.clientX-startX,dy=e.clientY-startY;
+  if(Math.abs(dx)>4||Math.abs(dy)>4)moved=true;
+  if(!moved)return;
+  const x=Math.max(4,Math.min(window.innerWidth-el.offsetWidth-4,originX+dx));
+  const y=Math.max(4,Math.min(window.innerHeight-el.offsetHeight-4,originY+dy));
+  el.style.left=x+'px';el.style.top=y+'px';
+ });
+ function finish(){if(!active)return;active=false;el.classList.remove('dragging');if(moved){el.dataset.dragged='1';setTimeout(()=>{delete el.dataset.dragged},350)}}
+ el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
+ el.addEventListener('click',function(e){if(el.dataset.dragged==='1'){e.preventDefault();e.stopPropagation()}},true);
+ window.addEventListener('resize',function(){if(el.style.left){const r=el.getBoundingClientRect();el.style.left=Math.max(4,Math.min(innerWidth-el.offsetWidth-4,r.left))+'px';el.style.top=Math.max(4,Math.min(innerHeight-el.offsetHeight-4,r.top))+'px'}});
+})();
+</script>
+
 </body></html>
