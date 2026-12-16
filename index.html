@@ -243,5 +243,38 @@ function sendContact(e){e.preventDefault();let msg="Hello BEECO CHEMIST.\nName: 
 function sendOrder(e){e.preventDefault();if(!cart.length){toast("Your bag is empty");location.hash="shop";return}let name=document.getElementById("buyerName").value,phone=document.getElementById("buyerPhone").value,method=document.getElementById("buyerMethod").value,address=document.getElementById("buyerAddress").value;let lines=cart.map(x=>{let p=PRODUCTS.find(y=>y.id===x.id);return p.name+" x "+x.qty+" — "+money(p.price*x.qty)}).join("\n");let total=cart.reduce((a,x)=>a+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0);let msg="BEECO CHEMIST — ORDER ENQUIRY\nName: "+name+"\nPhone: "+phone+"\nPreference: "+method+"\nItems:\n"+lines+"\nIndicative total: "+money(total)+"\nNotes: "+address+"\nPlease confirm stock and final price.";window.open(whatsappUrl(msg),"_blank","noopener");}
 function route(){let raw=location.hash.slice(1)||"home";let parts=raw.split("?");let routeName=parts[0]||"home";document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));let target=document.getElementById("page-"+routeName);if(!target){routeName="home";target=document.getElementById("page-home")}target.classList.add("active");document.getElementById("mobileNav").classList.remove("show");if(routeName==="shop"){let params=new URLSearchParams(parts[1]||"");let c=params.get("category");if(c){let radio=document.querySelector('input[name="category"][value="'+c+'"]');if(radio)radio.checked=true}else{document.querySelector('input[name="category"][value="All"]').checked=true}renderShop()}if(routeName==="cart")renderCart();if(routeName==="checkout")renderCheckout();window.scrollTo(0,0)}
 document.getElementById("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){location.hash="shop";setTimeout(renderShop,0)}});document.getElementById("globalSearch").addEventListener("input",()=>{if((location.hash||"").startsWith("#shop"))renderShop()});window.addEventListener("hashchange",route);renderHome();updateCartCount();route();
+
+async function applyAdminContent(){
+ try{
+  const r=await fetch("/api/admin?action=site",{cache:"no-store"});if(!r.ok)return;const d=await r.json(),c=d.content||{};
+  const setText=(sel,key)=>{if(c[key])document.querySelectorAll(sel).forEach(e=>e.textContent=c[key])};
+  setText(".brandname","brandName");setText(".brandsub","brandTagline");
+  setText(".hero-copy .eyebrow","heroEyebrow");setText(".hero-copy h1","heroTitle");setText(".hero-copy>p","heroDescription");
+  if(c.heroImage){const e=document.querySelector(".art-photo");if(e)e.src=c.heroImage}
+  setText(".feature-band .section-title","homeProductsTitle");setText(".feature-band .section-desc","homeProductsDescription");
+  setText(".promo-card h2","promoTitle");setText(".promo-card p","promoDescription");
+  setText("#page-about .page-hero .eyebrow","aboutEyebrow");setText("#page-about .page-hero h1","aboutTitle");setText("#page-about .page-hero p","aboutDescription");
+  if(c.aboutImage){const e=document.querySelector("#page-about .content-image");if(e)e.src=c.aboutImage}
+  setText("#page-contact .page-hero .eyebrow","contactEyebrow");setText("#page-contact .page-hero h1","contactTitle");setText("#page-contact .page-hero p","contactDescription");
+  setText("#page-contact .contact-info h2","contactIntroTitle");setText("#page-contact .contact-info>p","contactIntro");
+  const points=document.querySelectorAll("#page-contact .contact-point small");
+  [c.storeAddress,c.storePhone,c.storeHours,c.contactEmail].forEach((v,i)=>{if(v&&points[i])points[i].textContent=v});
+  setText(".footer-intro","footerIntro");
+  const foot=document.querySelectorAll(".footer-col");if(foot[0]&&c.footerExploreTitle)foot[0].querySelector("b").textContent=c.footerExploreTitle;if(foot[1]&&c.footerCategoryTitle)foot[1].querySelector("b").textContent=c.footerCategoryTitle;if(foot[2]&&c.footerContactTitle)foot[2].querySelector("b").textContent=c.footerContactTitle;
+  const fb=document.querySelector(".footer-bottom span");if(fb&&c.footerCopyright)fb.textContent=c.footerCopyright;
+  if(c.whatsapp){const digits=String(c.whatsapp).replace(/\D/g,"");if(digits){document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{a.href="https://wa.me/"+digits+"?text="+encodeURIComponent("Hello BEECO CHEMIST, I have an enquiry.")})}}
+  const root=document.documentElement.style;
+  [["colorPrimary","--forest"],["colorBackground","--cream"],["colorText","--ink"],["colorAccent","--sage"]].forEach(([k,v])=>{if(/^#[0-9a-fA-F]{3,8}$/.test(c[k]||""))root.setProperty(v,c[k])});
+  if(c.fontFamily&&/^[a-zA-Z ,'-]{2,40}$/.test(c.fontFamily))document.body.style.fontFamily=c.fontFamily;
+  const nav=document.querySelector(".navrow");if(nav){const links=nav.querySelectorAll("a");[c.headerHome,c.headerShop,c.headerAbout,c.headerContact].forEach((v,i)=>{if(v&&links[i])links[i].textContent=v})}
+  if(c.announcement){const bar=document.querySelector(".topline");if(bar){bar.textContent=c.announcement;bar.style.display="flex"}}
+  [["showHome","home"],["showShop","shop"],["showAbout","about"],["showContact","contact"],["showCart","cart"],["showCheckout","checkout"]].forEach(([k,p])=>{if(c[k]===false){const page=document.getElementById("page-"+p);if(page)page.style.display="none";document.querySelectorAll('a[href="#'+p+'"]').forEach(a=>a.style.display="none")}});
+ }catch(e){console.warn("Site content could not be loaded",e)}
+}
+async function loadAdminProducts(){
+ try{const r=await fetch("/api/admin?action=products_public",{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(Array.isArray(d.products)&&d.products.length){PRODUCTS=d.products.map(p=>({...p,desc:p.description||"",img:p.img||"",old:p.old||0}));renderHome();if((location.hash||"").startsWith("#shop"))renderShop()}}
+ catch(e){console.warn("Database catalogue unavailable; showing demo catalogue",e)}
+}
+applyAdminContent();loadAdminProducts();
 </script>
 </body></html>
