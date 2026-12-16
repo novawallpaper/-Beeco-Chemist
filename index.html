@@ -273,7 +273,11 @@ let PRODUCTS = [
 {id:"sample-5",name:"Hand Sanitizer",category:"Personal Care",price:99,old:129,tag:"DEMO · Daily hygiene",desc:"Everyday hand hygiene essential. Check available brands, pack sizes and ingredients with our team.",img:"https://images.unsplash.com/photo-1584744982491-665216d95f8b?auto=format&fit=crop&w=700&q=80"},
 {id:"sample-6",name:"Digital BP Monitor",category:"Devices",price:1499,old:1799,tag:"DEMO · Health device",desc:"For home blood pressure monitoring. Ask our team about available models, features and usage guidance.",img:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80"},
 {id:"sample-7",name:"Cotton & Dressing Pack",category:"First Aid",price:149,old:179,tag:"DEMO · First aid",desc:"Useful first-aid dressing and cotton supplies. Confirm pack contents and available options with our team.",img:"https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=700&q=80"},
-{id:"sample-8",name:"Skin Care Essentials",category:"Personal Care",price:349,old:399,tag:"DEMO · Skin care",desc:"Explore daily skin care essentials. Ask about available brands, ingredients and suitable options.",img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"}
+{id:"sample-8",name:"Skin Care Essentials",category:"Personal Care",price:349,old:399,tag:"DEMO · Skin care",desc:"Explore daily skin care essentials. Ask about available brands, ingredients and suitable options.",img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"},
+{id:"sample-9",name:"Moisturising Hand Cream",category:"Personal Care",price:179,old:219,tag:"DEMO · Skin care",desc:"A sample daily moisturising hand cream listing. Confirm brand, ingredients and pack size with the pharmacy.",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"},
+{id:"sample-10",name:"Reusable Hot Water Bag",category:"Devices",price:299,old:349,tag:"DEMO · Home care",desc:"A sample reusable hot water bag listing. Confirm material, size and usage instructions with the pharmacy.",img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=700&q=80"},
+{id:"sample-11",name:"Adhesive First Aid Bandages",category:"First Aid",price:79,old:99,tag:"DEMO · First aid",desc:"A sample adhesive bandage listing. Confirm pack count and product details with the pharmacy.",img:"https://images.unsplash.com/photo-1603398938378-e54eab446ece?auto=format&fit=crop&w=700&q=80"},
+{id:"sample-12",name:"Gentle Face Cleanser",category:"Personal Care",price:249,old:299,tag:"DEMO · Personal care",desc:"A sample gentle face cleanser listing. Confirm brand, ingredients and skin suitability with the pharmacy.",img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"}
 ];
 let cart = JSON.parse(localStorage.getItem("beeco_cart") || "[]");
 let currentProduct = null;
@@ -331,6 +335,8 @@ async function loadAdminProducts(){
  try{const r=await fetch("/api/admin?action=products_public",{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(Array.isArray(d.products)&&d.products.length){const demoProducts=PRODUCTS.filter(p=>String(p.id).startsWith("sample-"));const liveProducts=d.products.map(p=>({...p,desc:p.description||"",img:p.img||"",old:p.old||0}));PRODUCTS=[...demoProducts,...liveProducts];renderHome();if((location.hash||"").startsWith("#shop"))renderShop()}}
  catch(e){console.warn("Database catalogue unavailable; showing available catalogue",e)}
 }
+// Load the public admin catalogue as well as the built-in demo catalogue on every visit.
+loadAdminProducts();
 
 let accountMode="login";
 function openAccount(){const m=document.getElementById("accountModal");m.classList.add("open");m.setAttribute("aria-hidden","false");document.getElementById("accountError").textContent="";checkAccountSession();document.body.style.overflow="hidden"}
